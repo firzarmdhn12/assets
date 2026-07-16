@@ -2,9 +2,6 @@ package external
 
 import (
 	"errors"
-	"fmt"
-
-	"github.com/trustwallet/assets-go-libs/http"
 )
 
 const trc20APIURL = "https://apilist.tronscan.io/api/token_trc20?contract=%s"
@@ -18,10 +15,7 @@ type TRC20TokensResponse struct {
 }
 
 func GetTokenInfoForTRC20(tokenID string) (*TokenInfo, error) {
-	url := fmt.Sprintf(trc20APIURL, tokenID)
-
-	var res TRC20TokensResponse
-	err := http.GetHTTPResponse(url, &res)
+	res, err := fetchTokenInfo[TRC20TokensResponse](trc20APIURL, tokenID)
 	if err != nil {
 		return nil, err
 	}

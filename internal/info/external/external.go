@@ -21,6 +21,18 @@ type TokenInfo struct {
 	HoldersCount int
 }
 
+// fetchTokenInfo requests apiURL formatted with tokenID and decodes the JSON response into T.
+func fetchTokenInfo[T any](apiURL, tokenID string) (*T, error) {
+	url := fmt.Sprintf(apiURL, tokenID)
+
+	var result T
+	if err := http.GetHTTPResponse(url, &result); err != nil {
+		return nil, err
+	}
+
+	return &result, nil
+}
+
 func GetTokenInfo(tokenID, tokentType string) (*TokenInfo, error) {
 	switch strings.ToLower(tokentType) {
 	case "erc20":

@@ -12,6 +12,7 @@ import (
 	"github.com/trustwallet/assets-go-libs/validation/tokenlist"
 	"github.com/trustwallet/assets/internal/config"
 	"github.com/trustwallet/assets/internal/info"
+	"github.com/trustwallet/assets/internal/validationutil"
 	"github.com/trustwallet/go-primitives/coin"
 )
 
@@ -79,11 +80,7 @@ func (s *Service) ValidateChainFolder(f *file.AssetFile) error {
 		compErr.Append(err)
 	}
 
-	if compErr.Len() > 0 {
-		return compErr
-	}
-
-	return nil
+	return validationutil.CompositeOrNil(compErr)
 }
 
 func (s *Service) ValidateImage(f *file.AssetFile) error {
@@ -101,11 +98,7 @@ func (s *Service) ValidateImage(f *file.AssetFile) error {
 		compErr.Append(err)
 	}
 
-	if compErr.Len() > 0 {
-		return compErr
-	}
-
-	return nil
+	return validationutil.CompositeOrNil(compErr)
 }
 
 func (s *Service) ValidateAssetFolder(f *file.AssetFile) error {
@@ -142,11 +135,7 @@ func (s *Service) ValidateAssetFolder(f *file.AssetFile) error {
 		}
 	}
 
-	if compErr.Len() > 0 {
-		return compErr
-	}
-
-	return nil
+	return validationutil.CompositeOrNil(compErr)
 }
 
 func (s *Service) ValidateDappsFolder(f *file.AssetFile) error {
@@ -169,11 +158,7 @@ func (s *Service) ValidateDappsFolder(f *file.AssetFile) error {
 		}
 	}
 
-	if compErr.Len() > 0 {
-		return compErr
-	}
-
-	return nil
+	return validationutil.CompositeOrNil(compErr)
 }
 
 func (s *Service) ValidateChainInfoFile(f *file.AssetFile) error {
@@ -343,9 +328,5 @@ func (s *Service) ValidateValidatorsAssetFolder(f *file.AssetFile) error {
 		compErr.Append(err)
 	}
 
-	if compErr.Len() > 0 {
-		return compErr
-	}
-
-	return nil
+	return validationutil.CompositeOrNil(compErr)
 }
