@@ -62,12 +62,12 @@ func CreateAssetInfoJSONTemplate(token string) error {
 
 	_, err = f.Write(bytes)
 	if err != nil {
-		return fmt.Errorf("failed to write bytes to file")
+		return fmt.Errorf("failed to write bytes to file: %w", err)
 	}
 
 	err = libFile.FormatJSONFile(assetInfoPath)
 	if err != nil {
-		return fmt.Errorf("failed to format json file")
+		return fmt.Errorf("failed to format json file: %w", err)
 	}
 
 	return nil

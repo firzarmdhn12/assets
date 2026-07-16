@@ -75,8 +75,10 @@ func (s *Service) FixLogo(f *file.AssetFile) error {
 	}
 
 	err = validation.ValidateLogoFileSize(f.Path())
-	if err != nil { //nolint:staticcheck
+	if err != nil {
 		// TODO: Compress images.
+		log.WithError(err).WithField("path", f.Path()).
+			Warn("Logo file size still exceeds the limit after resizing")
 	}
 
 	return nil

@@ -69,7 +69,7 @@ func (s *Service) runUpdaters(updaters []processor.Updater) {
 	for _, updater := range updaters {
 		err := updater.Run()
 		if err != nil {
-			log.WithError(err).Error()
+			log.WithError(err).Error("Failed to run updater")
 		}
 	}
 }
