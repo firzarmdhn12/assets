@@ -1,10 +1,7 @@
 package external
 
 import (
-	"fmt"
 	"strconv"
-
-	"github.com/trustwallet/assets-go-libs/http"
 )
 
 const ethAPIURL = "https://api.ethplorer.io/getTokenInfo/%s?apiKey=freekey"
@@ -15,10 +12,7 @@ type TokenInfoERC20 struct {
 }
 
 func GetTokenInfoForERC20(tokenID string) (*TokenInfo, error) {
-	url := fmt.Sprintf(ethAPIURL, tokenID)
-
-	var result TokenInfoERC20
-	err := http.GetHTTPResponse(url, &result)
+	result, err := fetchTokenInfo[TokenInfoERC20](ethAPIURL, tokenID)
 	if err != nil {
 		return nil, err
 	}

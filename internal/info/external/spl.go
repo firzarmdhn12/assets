@@ -2,8 +2,6 @@ package external
 
 import (
 	"fmt"
-
-	"github.com/trustwallet/assets-go-libs/http"
 )
 
 const splAPIURL = "https://public-api.solscan.io/token/holders?tokenAddress=%s"
@@ -18,10 +16,7 @@ type Data struct {
 }
 
 func GetTokenInfoForSPL(tokenID string) (*TokenInfo, error) {
-	url := fmt.Sprintf(splAPIURL, tokenID)
-
-	var result TokenInfoSPL
-	err := http.GetHTTPResponse(url, &result)
+	result, err := fetchTokenInfo[TokenInfoSPL](splAPIURL, tokenID)
 	if err != nil {
 		return nil, err
 	}

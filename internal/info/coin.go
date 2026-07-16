@@ -2,6 +2,7 @@ package info
 
 import (
 	"github.com/trustwallet/assets-go-libs/validation"
+	"github.com/trustwallet/assets/internal/validationutil"
 )
 
 func ValidateCoin(c CoinModel, allowedTags []string) error {
@@ -39,9 +40,5 @@ func ValidateCoin(c CoinModel, allowedTags []string) error {
 		compErr.Append(err)
 	}
 
-	if compErr.Len() > 0 {
-		return compErr
-	}
-
-	return nil
+	return validationutil.CompositeOrNil(compErr)
 }
